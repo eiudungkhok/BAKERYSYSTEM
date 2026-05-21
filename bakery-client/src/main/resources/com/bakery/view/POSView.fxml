@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" style="-fx-background-color: #F5F5F5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bakery.controller.POSController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #8D6E63;" BorderPane.alignment="CENTER">
+            <padding><Insets left="20.0" right="20.0" /></padding>
+            <Label text="BAKERY POS SYSTEM" textFill="WHITE">
+                <font><Font name="System Bold" size="20.0" /></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblClock" text="12:00:00" textFill="WHITE">
+                <font><Font size="16.0" /></font>
+                <HBox.margin><Insets right="20.0" /></HBox.margin>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#handleRefresh" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 8 15;" text="🔄 CẬP NHẬT DỮ LIỆU">
+                <HBox.margin><Insets right="15.0" /></HBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 8 15;" text="ĐĂNG XUẤT" />
+            <VBox spacing="8.0" style="-fx-background-color: #f1f2f6; -fx-padding: 10; -fx-background-radius: 5;">
+                <Label text="Thông tin khách hàng" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <TextField fx:id="txtCustomerName" promptText="Tên khách hàng (để trống = Khách lẻ)" />
+                <TextField fx:id="txtCustomerPhone" promptText="Số điện thoại" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10;" BorderPane.alignment="CENTER">
+            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+            <BorderPane.margin><Insets bottom="15.0" left="15.0" right="10.0" top="15.0" /></BorderPane.margin>
+
+            <Label text="Danh Mục Sản Phẩm" textFill="#5d4037">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+
+            <FlowPane fx:id="productContainer" hgap="15.0" vgap="15.0" prefWrapLength="600.0" />
+        </VBox>
+    </center>
+
+    <right>
+        <VBox prefWidth="380.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10;" BorderPane.alignment="CENTER">
+            <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+            <BorderPane.margin><Insets bottom="15.0" left="10.0" right="15.0" top="15.0" /></BorderPane.margin>
+
+            <Label text="Chi Tiết Đơn Hàng" textFill="#5d4037">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+
+            <TableView fx:id="tableCart" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colName" prefWidth="150.0" text="Tên Bánh" />
+                    <TableColumn fx:id="colQty" prefWidth="60.0" text="SL" />
+                    <TableColumn fx:id="colTotal" prefWidth="130.0" text="Thành Tiền" />
+                </columns>
+            </TableView>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button mnemonicParsing="false" onAction="#handleDecreaseQty" style="-fx-background-color: #FFB74D; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;" text="➖ Giảm" />
+                <Button mnemonicParsing="false" onAction="#handleIncreaseQty" style="-fx-background-color: #4DB6AC; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;" text="➕ Tăng" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleRemoveItem" style="-fx-background-color: #E57373; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;" text="🗑 Xóa món" />
+            </HBox>
+            <Separator />
+
+            <HBox alignment="CENTER_LEFT">
+                <Label text="TỔNG CỘNG:">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label fx:id="lblTotalAmount" text="0 đ" textFill="#e53935">
+                    <font><Font name="System Bold" size="22.0" /></font>
+                </Label>
+            </HBox>
+            <Button mnemonicParsing="false" onAction="#handlePayment" prefHeight="50.0" prefWidth="Infinity" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 8; -fx-cursor: hand;" text="THANH TOÁN" />
+            <Button mnemonicParsing="false" onAction="#handleClearCart" prefHeight="40.0" prefWidth="Infinity" style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="HỦY ĐƠN" />
+        </VBox>
+    </right>
+</BorderPane>

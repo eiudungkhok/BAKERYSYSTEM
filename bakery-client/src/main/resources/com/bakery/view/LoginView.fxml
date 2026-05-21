@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: #FFF3E0;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bakery.controller.LoginController">
+    <children>
+        <HBox alignment="CENTER" layoutX="150.0" layoutY="75.0" prefHeight="350.0" prefWidth="500.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+            <children>
+                <VBox alignment="CENTER" prefHeight="350.0" prefWidth="350.0" spacing="20.0">
+                    <children>
+                        <Text fill="#8d6e63" strokeType="OUTSIDE" strokeWidth="0.0" text="BAKERY MANAGER">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Text>
+                        <Text fill="#a1887f" text="Đăng nhập để tiếp tục">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets bottom="10.0" />
+                            </VBox.margin>
+                        </Text>
+
+                        <TextField fx:id="txtUsername" prefHeight="40.0" promptText="Tên đăng nhập" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #D7CCC8;" />
+
+                        <PasswordField fx:id="txtPassword" prefHeight="40.0" promptText="Mật khẩu" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #D7CCC8;" />
+
+                        <Label fx:id="lblError" textFill="#e53935" wrapText="true" />
+
+                        <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#handleLogin" prefHeight="40.0" prefWidth="350.0" style="-fx-background-color: #8D6E63; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="ĐĂNG NHẬP" />                    </children>
+                    <padding>
+                        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>
