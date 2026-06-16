@@ -12,6 +12,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonArray;
+
 public class AdminDAO {
 
     // --- HÀM TRỢ GIÚP: TẠO CÂU LỆNH LỌC THỜI GIAN ---
@@ -25,7 +28,7 @@ public class AdminDAO {
     // --- 1. TỔNG DOANH THU THEO BỘ LỌC ---
     public double getRevenue(String filter) {
         String sql = "SELECT SUM(total_amount) AS total FROM orders WHERE " + getCondition(filter);
-        try (Connection conn = com.bakery.database.DatabaseConnection.getConnection();
+        try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
             if (rs.next()) return rs.getDouble("total");
@@ -83,18 +86,45 @@ public class AdminDAO {
     }
 
     // --- 4. LẤY LỊCH SỬ ĐƠN HÀNG CÓ KÈM BỘ LỌC THỜI GIAN ---
+// --- 4. LẤY LỊCH SỬ ĐƠN HÀNG CÓ KÈM BỘ LỌC VÀ TÊN THU NGÂN ---
     public List<Order> getAllOrders(String filter) {
         List<Order> list = new ArrayList<>();
-        String condition = "Tất cả".equals(filter) ? "1=1" : getCondition(filter);
-        String sql = "SELECT order_id, created_at, total_amount, customer_name, customer_phone FROM orders WHERE " + condition + " ORDER BY created_at DESC";
-        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
+        // Đổi thành o.created_at để tránh bị nhầm cột khi JOIN bảng
+        String condition = "Tất cả".equals(filter) ? "1=1" : getCondition(filter).replace("created_at", "o.created_at");
+
+        // JOIN bảng users để lấy full_name của thu ngân
+        String sql = "SELECT o.order_id, o.created_at, o.total_amount, o.payment_method, o.customer_name, o.customer_phone, u.full_name as cashier_name " +
+                "FROM orders o " +
+                "LEFT JOIN users u ON o.user_id = u.user_id " +
+                "WHERE " + condition + " ORDER BY o.created_at DESC";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+
             while (rs.next()) {
-                list.add(new Order(rs.getString("order_id"), rs.getString("created_at"), rs.getDouble("total_amount"), rs.getString("customer_name"), rs.getString("customer_phone")));
+                Order o = new Order(
+                        rs.getString("order_id"),
+                        rs.getString("created_at"),
+                        rs.getString("customer_name"),
+                        rs.getString("customer_phone"),
+                        rs.getDouble("total_amount")
+                );
+
+                String method = rs.getString("payment_method");
+                o.setPaymentMethod("CASH".equals(method) ? "Tiền mặt" : "Chuyển khoản");
+
+                // Gán tên thu ngân (nếu lỡ đơn nào không có ID thì để "Không rõ")
+                String cashier = rs.getString("cashier_name");
+                o.setCashierName(cashier != null ? cashier : "Không rõ");
+
+                list.add(o);
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return list;
     }
-
     // --- CÁC HÀM CŨ GIỮ NGUYÊN BÊN DƯỚI ---
     public List<CartItem> getOrderDetails(String orderId) {
         List<CartItem> list = new ArrayList<>();
@@ -138,5 +168,73 @@ public class AdminDAO {
         try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, productId); return pstmt.executeUpdate() > 0;
         } catch (SQLException e) { e.printStackTrace(); return false; }
+    }
+
+    // =========================================================================
+    // --- HÀM MỚI BƠM VÀO: API TỔNG QUAN TOÀN BỘ CỬA HÀNG (GLOBAL ANALYTICS) ---
+    // =========================================================================
+    public String getGlobalAnalytics(String filter) {
+        JsonObject root = new JsonObject();
+        String timeCond = "1=1";
+
+        if ("Hôm nay".equals(filter)) timeCond = "DATE(created_at) = CURDATE()";
+        else if ("Tuần này".equals(filter)) timeCond = "YEARWEEK(created_at, 1) = YEARWEEK(CURDATE(), 1)";
+        else if ("Tháng này".equals(filter)) timeCond = "YEAR(created_at) = YEAR(CURDATE()) AND MONTH(created_at) = MONTH(CURDATE())";
+        else if ("Năm nay".equals(filter)) timeCond = "YEAR(created_at) = YEAR(CURDATE())";
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+
+            // 1. Doanh thu & Tổng đơn (Dùng IFNULL chuẩn MySQL)
+            String sqlKpi = "SELECT COUNT(order_id) as TotalOrders, IFNULL(SUM(total_amount), 0) as TotalRevenue FROM orders WHERE " + timeCond;
+            try (PreparedStatement pst = conn.prepareStatement(sqlKpi); ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    root.addProperty("globalOrders", rs.getInt("TotalOrders"));
+                    root.addProperty("globalRevenue", rs.getDouble("TotalRevenue"));
+                }
+            }
+
+            // 2. Top 5 Nhân viên
+            String sqlTopEmp = "SELECT u.full_name, COUNT(o.order_id) as OrderCount, SUM(o.total_amount) as Revenue " +
+                    "FROM orders o JOIN users u ON o.user_id = u.user_id " +
+                    "WHERE " + timeCond.replace("created_at", "o.created_at") +
+                    " GROUP BY u.user_id, u.full_name ORDER BY Revenue DESC LIMIT 5";
+            JsonArray topEmpArr = new JsonArray();
+            try (PreparedStatement pst = conn.prepareStatement(sqlTopEmp); ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    JsonObject emp = new JsonObject();
+                    emp.addProperty("name", rs.getString("full_name"));
+                    emp.addProperty("orders", rs.getInt("OrderCount"));
+                    emp.addProperty("revenue", rs.getDouble("Revenue"));
+                    topEmpArr.add(emp);
+                }
+            }
+            root.add("topEmployees", topEmpArr);
+
+            // 3. Top 5 Sản phẩm
+            String sqlTopProd = "SELECT p.product_name, SUM(od.quantity) as TotalSold, SUM(od.quantity * od.unit_price) as ProdRev " +
+                    "FROM order_details od JOIN products p ON od.product_id = p.product_id " +
+                    "JOIN orders o ON od.order_id = o.order_id WHERE " + timeCond.replace("created_at", "o.created_at") +
+                    " GROUP BY p.product_id, p.product_name ORDER BY TotalSold DESC LIMIT 5";
+            JsonArray topProdArr = new JsonArray();
+            try (PreparedStatement pst = conn.prepareStatement(sqlTopProd); ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    JsonObject prod = new JsonObject();
+                    prod.addProperty("name", rs.getString("product_name"));
+                    prod.addProperty("qty", rs.getInt("TotalSold"));
+                    prod.addProperty("revenue", rs.getDouble("ProdRev"));
+                    topProdArr.add(prod);
+                }
+            }
+            root.add("globalTopProducts", topProdArr);
+
+            root.addProperty("status", "SUCCESS");
+            return root.toString();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JsonObject err = new JsonObject();
+            err.addProperty("status", "ERROR");
+            return err.toString();
+        }
     }
 }

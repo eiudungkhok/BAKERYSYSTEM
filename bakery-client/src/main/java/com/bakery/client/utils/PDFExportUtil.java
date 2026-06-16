@@ -16,9 +16,8 @@ import java.util.Locale;
 
 public class PDFExportUtil {
 
-    // Đã thêm 2 tham số: customerName và customerPhone
-    public static void printReceipt(List<CartItem> cartList, double totalAmount, String customerName, String customerPhone) {
-        Document document = new Document();
+    // Nạp thêm tên thu ngân vào hàm
+    public static void printReceipt(List<CartItem> cartList, double totalAmount, String customerName, String customerPhone, String cashierName, String paymentMethod) {        Document document = new Document();
         try {
             File dir = new File("receipts");
             if (!dir.exists()) dir.mkdirs();
@@ -39,8 +38,12 @@ public class PDFExportUtil {
 
             document.add(new Paragraph("Date: " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")), normalFont));
 
-            // --- IN THÔNG TIN KHÁCH HÀNG ---
+            // --- IN TÊN THU NGÂN ---
+            document.add(new Paragraph("Cashier: " + removeAccents(cashierName != null ? cashierName : "N/A"), normalFont));
+            document.add(Chunk.NEWLINE);
+
             document.add(new Paragraph("Customer: " + removeAccents(customerName), boldFont));
+            document.add(new Paragraph("Payment Method: " + removeAccents(paymentMethod), normalFont));
             if (customerPhone != null && !customerPhone.isEmpty()) {
                 document.add(new Paragraph("Phone: " + customerPhone, normalFont));
             }
@@ -83,7 +86,6 @@ public class PDFExportUtil {
         }
     }
 
-    // Hàm tiện ích để bỏ dấu tiếng Việt (giúp thư viện iText đọc font cơ bản không bị lỗi)
     private static String removeAccents(String text) {
         String temp = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD);
         return temp.replaceAll("\\p{InCombiningDiacriticalMarks}+", "").replace('đ', 'd').replace('Đ', 'D');

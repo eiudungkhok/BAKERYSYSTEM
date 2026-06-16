@@ -1,86 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.PieChart?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="768.0" prefWidth="1150.0" style="-fx-background-color: #F5F7FA;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bakery.controller.AdminController">
+<BorderPane prefHeight="768.0" prefWidth="1200.0" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bakery.client.controller.AdminController">
 
     <top>
-        <HBox alignment="CENTER_RIGHT" prefHeight="50.0" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_RIGHT" prefHeight="60.0" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 2);" BorderPane.alignment="CENTER">
             <padding><Insets left="20.0" right="30.0" /></padding>
-            <Label fx:id="lblAdminClock" text="Đang tải thời gian..." textFill="#2c3e50">
+            <Label fx:id="lblAdminClock" text="Đang tải thời gian..." textFill="#475569">
                 <font><Font name="System Bold" size="16.0" /></font>
             </Label>
         </HBox>
     </top>
 
     <left>
-        <VBox prefWidth="250.0" spacing="10.0" style="-fx-background-color: #2C3E50;" BorderPane.alignment="CENTER">
+        <VBox prefWidth="250.0" spacing="10.0" style="-fx-background-color: #0F172A;" BorderPane.alignment="CENTER">
             <padding><Insets bottom="20.0" left="15.0" right="15.0" top="30.0" /></padding>
-            <Label text="BAKERY ADMIN" textFill="WHITE">
+            <Label text="👑 BAKERY ADMIN" textFill="WHITE">
                 <font><Font name="System Bold" size="22.0" /></font>
                 <VBox.margin><Insets bottom="30.0" /></VBox.margin>
             </Label>
 
-            <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#showDashboard" style="-fx-background-color: #34495E; -fx-text-fill: white; -fx-alignment: BASELINE_LEFT; -fx-padding: 10 15; -fx-cursor: hand;" text="📊 Dashboard" />
-            <Button fx:id="btnProductManager" maxWidth="Infinity" onAction="#showProductManager" style="-fx-background-color: transparent; -fx-text-fill: #BDC3C7; -fx-alignment: BASELINE_LEFT; -fx-padding: 10 15; -fx-cursor: hand;" text="🍰 Quản lý Bánh" />
-            <Button fx:id="btnOrderHistory" maxWidth="Infinity" onAction="#showOrderHistory" style="-fx-background-color: transparent; -fx-text-fill: #BDC3C7; -fx-alignment: BASELINE_LEFT; -fx-padding: 10 15; -fx-cursor: hand;" text="📜 Lịch sử Đơn hàng" />
+            <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#showDashboard" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15; -fx-cursor: hand; -fx-background-radius: 8;" text="📊 Dashboard" />
+            <Button fx:id="btnProductManager" maxWidth="Infinity" onAction="#showProductManager" style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15; -fx-cursor: hand; -fx-background-radius: 8;" text="🍰 Quản lý Bánh" />
+            <Button fx:id="btnOrderHistory" maxWidth="Infinity" onAction="#showOrderHistory" style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15; -fx-cursor: hand; -fx-background-radius: 8;" text="📜 Lịch sử Đơn hàng" />
+            <Button fx:id="btnUserManager" maxWidth="Infinity" onAction="#showUserManager" style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15; -fx-cursor: hand; -fx-background-radius: 8;" text="👥 Quản lý Nhân sự" />
 
-            <Button maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #BDC3C7; -fx-alignment: BASELINE_LEFT; -fx-padding: 10 15; -fx-cursor: hand;" text="👥 Khách hàng (Sắp ra mắt)" />
             <Region VBox.vgrow="ALWAYS" />
-            <Button maxWidth="Infinity" onAction="#handleLogout" style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="ĐĂNG XUẤT" />
+            <Button maxWidth="Infinity" onAction="#handleLogout" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 12 15; -fx-background-radius: 8;" text="ĐĂNG XUẤT" />
         </VBox>
     </left>
 
     <center>
         <StackPane>
 
-            <VBox fx:id="viewDashboard" spacing="20.0" style="-fx-background-color: #F5F7FA;">
+            <VBox fx:id="viewDashboard" spacing="20.0" style="-fx-background-color: #F1F5F9;">
                 <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+
                 <HBox alignment="CENTER_LEFT">
-                    <Label text="Tổng Quan Doanh Thu" textFill="#2c3e50">
+                    <Label text="Tổng Quan Hệ Thống" textFill="#0F172A">
                         <font><Font name="System Bold" size="24.0" /></font>
                     </Label>
                     <Region HBox.hgrow="ALWAYS" />
-                    <ComboBox fx:id="cbDashboardFilter" prefWidth="150.0" style="-fx-background-color: white; -fx-border-color: #BDC3C7; -fx-border-radius: 5; -fx-background-radius: 5;">
+                    <ComboBox fx:id="cbDashboardFilter" prefWidth="160.0" style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8;">
                         <HBox.margin><Insets right="15.0" /></HBox.margin>
                     </ComboBox>
-                    <Button mnemonicParsing="false" onAction="#handleRefresh" prefHeight="35.0" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5;" text="🔄 LÀM MỚI" />
+                    <Button mnemonicParsing="false" onAction="#handleRefresh" prefHeight="35.0" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 8;" text="🔄 LÀM MỚI" />
                 </HBox>
+
                 <HBox spacing="20.0">
-                    <VBox prefHeight="100.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);" HBox.hgrow="ALWAYS">
+                    <VBox prefHeight="100.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
                         <padding><Insets bottom="15.0" left="20.0" right="20.0" top="15.0" /></padding>
-                        <Label fx:id="lblRevenueTitle" text="TỔNG DOANH THU" textFill="#7f8c8d">
+                        <Label fx:id="lblRevenueTitle" text="TỔNG DOANH THU" textFill="#64748B">
                             <font><Font name="System Bold" size="14.0" /></font>
                         </Label>
-                        <Label fx:id="lblTotalRevenue" text="0 đ" textFill="#27ae60">
+                        <Label fx:id="lblTotalRevenue" text="0 đ" textFill="#10B981">
+                            <font><Font name="System Bold" size="28.0" /></font>
+                        </Label>
+                    </VBox>
+
+                    <VBox prefHeight="100.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
+                        <padding><Insets bottom="15.0" left="20.0" right="20.0" top="15.0" /></padding>
+                        <Label text="TỔNG SỐ ĐƠN CHỐT" textFill="#64748B">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                        </Label>
+                        <Label fx:id="lblTotalOrders" text="0" textFill="#3B82F6">
                             <font><Font name="System Bold" size="28.0" /></font>
                         </Label>
                     </VBox>
                 </HBox>
-                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
-                    <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);" HBox.hgrow="ALWAYS">
-                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
-                        <PieChart fx:id="pieChartTopProducts" title="Top Bánh Bán Chạy Nhất" VBox.vgrow="ALWAYS" />
+
+                <HBox spacing="20.0" VBox.vgrow="NEVER">
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
+                        <padding><Insets bottom="15.0" left="20.0" right="20.0" top="15.0" /></padding>
+                        <Label text="🏆 TOP 5 NHÂN VIÊN XUẤT SẮC" textFill="#0F172A">
+                            <font><Font name="System Bold" size="16.0" /></font>
+                        </Label>
+                        <VBox fx:id="vboxTopStaff" spacing="10" style="-fx-padding: 10 0 0 0;" />
                     </VBox>
-                    <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);" HBox.hgrow="ALWAYS">
+
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
+                        <padding><Insets bottom="15.0" left="20.0" right="20.0" top="15.0" /></padding>
+                        <Label text="🍰 TOP 5 SẢN PHẨM GÁNH TEAM" textFill="#0F172A">
+                            <font><Font name="System Bold" size="16.0" /></font>
+                        </Label>
+                        <VBox fx:id="vboxTopProducts" spacing="10" style="-fx-padding: 10 0 0 0;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
                         <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
-                        <BarChart fx:id="barChartRevenue" title="Biểu Đồ Doanh Thu" animated="false" categoryGap="50.0" VBox.vgrow="ALWAYS">
+                        <PieChart fx:id="pieChartTopProducts" prefHeight="300.0" prefWidth="400.0" title="Cơ Cấu Sản Phẩm" VBox.vgrow="ALWAYS" />
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);" HBox.hgrow="ALWAYS">
+                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                        <BarChart fx:id="barChartRevenue" animated="false" categoryGap="50.0" title="Biểu Đồ Doanh Thu" VBox.vgrow="ALWAYS">
                             <xAxis><CategoryAxis label="Thời gian" /></xAxis>
                             <yAxis><NumberAxis label="VNĐ" /></yAxis>
                         </BarChart>
@@ -88,65 +107,63 @@
                 </HBox>
             </VBox>
 
-            <VBox fx:id="viewProduct" spacing="20.0" style="-fx-background-color: #F5F7FA;" visible="false">
+            <VBox fx:id="viewProduct" spacing="20.0" style="-fx-background-color: #F1F5F9;" visible="false">
                 <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
-                <Label text="Quản Lý Danh Mục Bánh" textFill="#2c3e50">
+                <Label text="Quản Lý Danh Mục Bánh" textFill="#0F172A">
                     <font><Font name="System Bold" size="24.0" /></font>
                 </Label>
-                <TableView fx:id="tableProduct" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colId" prefWidth="100.0" text="Mã Bánh" />
-                        <TableColumn fx:id="colName" prefWidth="250.0" text="Tên Bánh" />
-                        <TableColumn fx:id="colCategory" prefWidth="100.0" text="Mã Danh Mục" />
-                        <TableColumn fx:id="colPrice" prefWidth="150.0" text="Giá Bán (VNĐ)" />
-                        <TableColumn fx:id="colStock" prefWidth="100.0" text="Tồn Kho" />
-                    </columns>
-                </TableView>
-                <VBox spacing="15.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;">
+                <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" style="-fx-background: transparent; -fx-background-color: transparent;">
+                    <content>
+                        <FlowPane fx:id="flowPaneProducts" hgap="25.0" vgap="25.0">
+                            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                        </FlowPane>
+                    </content>
+                </ScrollPane>
+                <VBox spacing="15.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
                     <HBox spacing="15.0">
-                        <TextField fx:id="txtId" promptText="Mã (VD: P04)" prefWidth="100.0" />
-                        <TextField fx:id="txtName" promptText="Tên bánh" prefWidth="250.0" />
-                        <TextField fx:id="txtCategory" promptText="Danh mục (1, 2, 3)" prefWidth="120.0" />
-                        <TextField fx:id="txtPrice" promptText="Giá bán" prefWidth="120.0" />
-                        <TextField fx:id="txtStock" promptText="Số lượng" prefWidth="100.0" />
+                        <TextField fx:id="txtId" prefWidth="100.0" promptText="Mã (VD: P04)" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtName" prefWidth="250.0" promptText="Tên bánh" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtCategory" prefWidth="120.0" promptText="Danh mục (1, 2, 3)" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtPrice" prefWidth="120.0" promptText="Giá bán" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtStock" prefWidth="100.0" promptText="Số lượng" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
                     </HBox>
-                    <HBox spacing="15.0" alignment="CENTER_LEFT">
-                        <Button mnemonicParsing="false" onAction="#handleAddProduct" style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="➕ THÊM MỚI" />
-                        <Button mnemonicParsing="false" onAction="#handleUpdateProduct" style="-fx-background-color: #F39C12; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="✏️ CẬP NHẬT" />
-                        <Button mnemonicParsing="false" onAction="#handleDeleteProduct" style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="🗑 XÓA BÁNH" />
-                        <Button mnemonicParsing="false" onAction="#clearForm" style="-fx-background-color: #95A5A6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Làm sạch Form" />
+                    <HBox alignment="CENTER_LEFT" spacing="15.0">
+                        <Button mnemonicParsing="false" onAction="#handleAddProduct" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15; -fx-background-radius: 6;" text="➕ THÊM MỚI" />
+                        <Button mnemonicParsing="false" onAction="#handleUpdateProduct" style="-fx-background-color: #F59E0B; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15; -fx-background-radius: 6;" text="✏️ CẬP NHẬT" />
+                        <Button mnemonicParsing="false" onAction="#handleDeleteProduct" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15; -fx-background-radius: 6;" text="🗑 XÓA BÁNH" />
+                        <Button mnemonicParsing="false" onAction="#clearForm" style="-fx-background-color: #94A3B8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15; -fx-background-radius: 6;" text="Làm sạch Form" />
                     </HBox>
                 </VBox>
             </VBox>
 
-            <VBox fx:id="viewOrderHistory" spacing="20.0" style="-fx-background-color: #F5F7FA;" visible="false">
+            <VBox fx:id="viewOrderHistory" spacing="20.0" style="-fx-background-color: #F1F5F9;" visible="false">
                 <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
-
                 <HBox alignment="CENTER_LEFT">
-                    <Label text="Lịch Sử Giao Dịch &amp; Chi Tiết Món" textFill="#2c3e50">
+                    <Label text="Lịch Sử Giao Dịch &amp; Chi Tiết" textFill="#0F172A">
                         <font><Font name="System Bold" size="24.0" /></font>
                     </Label>
                     <Region HBox.hgrow="ALWAYS" />
-                    <ComboBox fx:id="cbOrderFilter" prefWidth="150.0" style="-fx-background-color: white; -fx-border-color: #BDC3C7; -fx-border-radius: 5;" />
+                    <ComboBox fx:id="cbOrderFilter" prefWidth="150.0" style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8;" />
                 </HBox>
-
                 <HBox spacing="20.0" VBox.vgrow="ALWAYS">
-                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" prefWidth="550.0">
-                        <Label text="Danh sách Hóa đơn (Click để xem chi tiết)" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;" />
-                        <TableView fx:id="tableOrderHistory" VBox.vgrow="ALWAYS">
+                    <VBox prefWidth="550.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #64748B;" text="Danh sách Hóa đơn (Click để xem chi tiết)" />
+                        <TableView fx:id="tableOrderHistory" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8;" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colOrderId" prefWidth="130.0" text="Mã Đơn" />
                                 <TableColumn fx:id="colOrderDate" prefWidth="150.0" text="Thời Gian" />
                                 <TableColumn fx:id="colOrderCustomer" prefWidth="110.0" text="Khách Hàng" />
                                 <TableColumn fx:id="colOrderTotal" prefWidth="120.0" text="Tổng Tiền" />
+                                <TableColumn fx:id="colPaymentMethod" prefWidth="120.0" text="Thanh Toán" />
+                                <TableColumn fx:id="colOrderCashier" prefWidth="140.0" text="Thu Ngân" />
                             </columns>
                         </TableView>
                     </VBox>
-                    <VBox spacing="10.0" prefWidth="420.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
-                        <Label fx:id="lblOrderDetailTitle" text="Chi Tiết Đơn Hàng: (Chưa chọn)" style="-fx-font-weight: bold; -fx-text-fill: #2C3E50;">
+                    <VBox prefWidth="420.0" spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+                        <Label fx:id="lblOrderDetailTitle" style="-fx-font-weight: bold; -fx-text-fill: #0F172A;" text="Chi Tiết Đơn Hàng: (Chưa chọn)">
                             <font><Font size="14.0" /></font>
                         </Label>
-                        <TableView fx:id="tableOrderDetail" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tableOrderDetail" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colDetailName" prefWidth="180.0" text="Tên Món Bánh" />
                                 <TableColumn fx:id="colDetailQty" prefWidth="50.0" text="SL" />
@@ -156,6 +173,85 @@
                     </VBox>
                 </HBox>
             </VBox>
+
+            <VBox fx:id="viewUser" spacing="20.0" style="-fx-background-color: #F1F5F9;" visible="false">
+                <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+                <Label text="Quản Lý Nhân Sự" textFill="#0F172A">
+                    <font><Font name="System Bold" size="24.0" /></font>
+                </Label>
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <VBox prefWidth="320.0" spacing="15.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+                        <Label text="Thông tin tài khoản" style="-fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                        <TextField fx:id="txtUsername" promptText="Tên đăng nhập (VD: nv01)" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <PasswordField fx:id="txtPassword" promptText="Mật khẩu" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtFullName" promptText="Họ và tên (VD: Trần Công Đạt)" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtPhone" promptText="Số điện thoại" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <TextField fx:id="txtSalary" promptText="Lương cơ bản (VD: 3000000)" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+                        <ComboBox fx:id="cbRole" promptText="-- Chọn chức vụ --" prefWidth="280" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 6;" />
+
+                        <HBox spacing="10" style="-fx-padding: 10 0 5 0;">
+                            <Button mnemonicParsing="false" onAction="#handleAddUser" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10 0; -fx-background-radius: 6;" text="➕ THÊM" />
+                            <Button mnemonicParsing="false" onAction="#handleUpdateUser" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #F59E0B; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10 0; -fx-background-radius: 6;" text="✏️ SỬA" />
+                            <Button mnemonicParsing="false" onAction="#handleDeleteUser" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10 0; -fx-background-radius: 6;" text="🗑️ XÓA" />
+                        </HBox>
+
+                        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                            <Button mnemonicParsing="false" onAction="#handleViewEmployeeOrders" maxWidth="Infinity" style="-fx-background-color: #8B5CF6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 12 0; -fx-background-radius: 6;" text="👁 CHI TIẾT ĐƠN BÁN" />
+                            <Button mnemonicParsing="false" onAction="#handleShiftReport" maxWidth="Infinity" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 12 0; -fx-background-radius: 6;" text="📋 AI TRỰC HÔM NAY?" />
+                        </VBox>
+                    </VBox>
+
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+                        <TableView fx:id="tableUsers" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colUsername" prefWidth="120.0" text="Tên Đăng Nhập" />
+                                <TableColumn fx:id="colFullName" prefWidth="160.0" text="Họ và Tên" />
+                                <TableColumn fx:id="colPhone" prefWidth="110.0" text="Số Điện Thoại" />
+                                <TableColumn fx:id="colSalary" prefWidth="120.0" text="Lương CB" />
+                                <TableColumn fx:id="colRole" prefWidth="100.0" text="Vai Trò" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="chatBoxContainer" maxHeight="450.0" maxWidth="340.0" pickOnBounds="false" visible="false" StackPane.alignment="BOTTOM_RIGHT">
+                <StackPane.margin>
+                    <Insets bottom="95.0" right="20.0" />
+                </StackPane.margin>
+
+                <HBox alignment="CENTER_LEFT" prefHeight="45.0" style="-fx-background-color: #10B981; -fx-background-radius: 15 15 0 0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 2);">
+                    <padding><Insets left="15.0" right="15.0" /></padding>
+                    <Label text="💬 Chat Toàn Hệ Thống" textFill="WHITE">
+                        <font><Font name="System Bold" size="15.0" /></font>
+                    </Label>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button mnemonicParsing="false" onAction="#handleToggleChat" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;" text="✖">
+                        <font><Font name="System Bold" size="14.0" /></font>
+                    </Button>
+                </HBox>
+
+                <VBox prefHeight="400.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 0 0 15 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 5);">
+                    <ScrollPane fx:id="chatScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #F8FAFC; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                        <content>
+                            <VBox fx:id="chatMessageContainer" spacing="12.0" style="-fx-padding: 15; -fx-background-color: #F8FAFC;" />
+                        </content>
+                    </ScrollPane>
+
+                    <HBox alignment="CENTER" prefHeight="65.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 0 0 15 15; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0; -fx-border-radius: 0 0 15 15;">
+                        <TextField fx:id="txtChatMessage" onAction="#handleSendChat" promptText="Nhập tin nhắn..." style="-fx-background-color: #F1F5F9; -fx-background-radius: 20; -fx-pref-height: 40; -fx-padding: 0 15;" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleSendChat" prefHeight="40.0" prefWidth="45.0" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-background-radius: 20; -fx-cursor: hand;" text="➤">
+                            <font><Font name="System Bold" size="15.0" /></font>
+                        </Button>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <Button mnemonicParsing="false" onAction="#handleToggleChat" prefHeight="65.0" prefWidth="65.0" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-background-radius: 50; -fx-font-size: 30px; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.4), 15, 0, 0, 5);" text="💬" StackPane.alignment="BOTTOM_RIGHT">
+                <StackPane.margin>
+                    <Insets bottom="20.0" right="20.0" />
+                </StackPane.margin>
+            </Button>
 
         </StackPane>
     </center>
